@@ -309,6 +309,149 @@ strong {
   }
 }
 
+/* Direct horizontal product navigation */
+.sf-menu > li > a:not(.fa) {
+  font-size: 18px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.sf-menu > li > ul {
+  display: none !important;
+}
+
+@media (min-width: 768px) and (max-width: 979px) {
+  .sf-menu > li > a:not(.fa) {
+    font-size: 13px;
+    padding: 15px 10px 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .phone .menu {
+    display: none;
+  }
+
+  .phone .menu.is-open {
+    display: block;
+  }
+
+  .phone .menu ul {
+    display: block;
+  }
+
+  .phone .menu ul li {
+    display: block;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .phone .menu ul li a {
+    display: block;
+  }
+
+  .phone .menu ul li:nth-child(-n + 3) {
+    border-bottom: 1px solid #e4e4d8;
+  }
+
+  .menu-toggle a i,
+  .menu-toggle a::before,
+  .menu-toggle a::after {
+    display: inline-block;
+  }
+}
+
+/* Always-visible mobile product navigation; no arrow/toggle */
+@media (max-width: 767px) {
+  .phone .menu-toggle {
+    display: none !important;
+  }
+
+  .phone .menu,
+  .phone .menu.is-open {
+    display: block !important;
+  }
+
+  .phone .menu ul,
+  .phone .menu ul li,
+  .phone .menu ul li a {
+    display: block !important;
+    width: 100%;
+  }
+
+  .phone .menu ul li {
+    float: none;
+  }
+}
+
+/* Static horizontal timber product links */
+.sf-menu > li:nth-child(2) > ul {
+  display: flex;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 720px;
+  max-width: calc(100vw - 20px);
+  padding: 0;
+  white-space: nowrap;
+  background: #fff;
+}
+
+.sf-menu > li:nth-child(2) > ul > li {
+  flex: 1 1 240px;
+  float: none;
+  border-right: 1px solid #e4e4d8;
+}
+
+.sf-menu > li:nth-child(2) > ul > li:last-child {
+  border-right: 0;
+}
+
+.sf-menu > li:nth-child(2) > ul > li > a {
+  height: 54px;
+  padding: 10px 14px;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 13px;
+  line-height: 34px;
+  text-align: center;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+
+.sf-menu > li:nth-child(2) > .sf-with-ul:before,
+.sf-menu > li:nth-child(2) > a:only-child + ul {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 979px) {
+  .sf-menu > li:nth-child(2) > ul {
+    width: 540px;
+  }
+
+  .sf-menu > li:nth-child(2) > ul > li {
+    flex-basis: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  .phone .menu .submenu {
+    display: flex !important;
+    position: static;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .phone .menu .submenu li {
+    flex: 0 0 auto;
+  }
+
+  .phone .menu .submenu li a {
+    white-space: nowrap;
+  }
+}
+
 /*==================  Select Menu  ======================*/
 .select-menu {
   position: relative;
@@ -1641,3 +1784,189 @@ button{
   }
 }
 .live-stock-box { padding: 30px; border: 1px dashed #999; text-align: center; }
+
+/* Available lots label below each product */
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a {
+  position: relative;
+  padding-bottom: 9px;
+}
+
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a .live-badge {
+  display: block;
+  width: max-content;
+  margin: 3px auto 0;
+  padding: 2px 8px 2px 4px;
+  line-height: 16px;
+}
+
+.phone .menu ul li:nth-child(-n + 3) a {
+  position: relative;
+}
+
+.phone .menu ul li:nth-child(-n + 3) .live-badge {
+  display: table;
+  margin: 4px auto 0;
+  padding: 2px 8px 2px 4px;
+  line-height: 16px;
+}
+
+@media (min-width: 768px) and (max-width: 979px) {
+  .sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a {
+    padding-bottom: 24px;
+  }
+
+  .sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a .live-badge {
+    bottom: 5px;
+    font-size: 8px;
+  }
+}
+
+/* Remove legacy pseudo live-lots indicators */
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::before,
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::after,
+.phone .menu ul li:nth-child(-n + 3) a::before,
+.phone .menu ul li:nth-child(-n + 3) a::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Final live-lots label positioning */
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 48px);
+  bottom: 8px;
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  border-radius: 50%;
+  background: #e53935;
+  box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+  -webkit-animation: live-blink 1.2s infinite;
+  animation: live-blink 1.2s infinite;
+}
+
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::after {
+  content: "AVAILABLE LOTS";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 6px;
+  color: #e53935;
+  font: 700 9px/10px "Open Sans", sans-serif;
+  text-align: right;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 767px) {
+  .phone .menu ul li:nth-child(-n + 3) a::before {
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: 3px auto 2px;
+    border-radius: 50%;
+    background: #e53935;
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+    -webkit-animation: live-blink 1.2s infinite;
+    animation: live-blink 1.2s infinite;
+  }
+
+  .phone .menu ul li:nth-child(-n + 3) a::after {
+    content: "AVAILABLE LOTS";
+    display: block;
+    margin: 0;
+    color: #e53935;
+    font: 700 9px/10px "Open Sans", sans-serif;
+    letter-spacing: 0.6px;
+  }
+}
+
+/* Center the desktop live-lots label as one pair */
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::before {
+  left: calc(50% - 55px);
+}
+
+.sf-menu > li:nth-child(n + 2):nth-child(-n + 4) > a::after {
+  left: 18px;
+  right: 18px;
+  padding-left: 14px;
+  text-align: center;
+}
+
+/* Fixed bouncing WhatsApp button */
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  animation: whatsapp-ball-bounce 1.8s ease-in-out infinite;
+}
+
+.floating-whatsapp svg {
+  width: 38px;
+  height: 38px;
+  fill: #fff;
+}
+
+.floating-whatsapp img {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .floating-whatsapp {
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .floating-whatsapp svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp {
+    animation: none;
+  }
+}
+
+@keyframes whatsapp-ball-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+  60% { transform: translateY(-4px); }
+  75% { transform: translateY(-7px); }
+}
+
+@media (min-width: 980px) {
+  .owl-carousel .owl-dots {
+    display: none !important;
+  }
+}
+
+.home-product-heading {
+  margin-top: 36px;
+  font-size: 28px;
+  line-height: 36px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .home-product-heading {
+    margin-top: 28px;
+    font-size: 22px;
+    line-height: 30px;
+  }
+}

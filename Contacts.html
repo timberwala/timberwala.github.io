@@ -16,12 +16,40 @@
   <script src="js/jquery-migrate.js"></script>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <script src='js/device.min.js'></script>
-  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="4c79e5f0-da27-44bf-a6a4-ac6272a0da31";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+  
 </head>
 
 <body>
 	<div class="page">
-		<header id="header" class="header"> </header>
+		<header id="header" class="header">
+			<div class="header_panel">
+				<div class="brand">
+					<h1 class="brand_name"><a href="./"><img class="brand_logo" src="images/cwt%20logo.jpg" alt="CenturyWood Timbers" /></a></h1>
+				</div>
+				<dl class="header_info icon-map-marker">
+					<dt data-i18n="header.location">Location:</dt>
+					<dd><address>Opposite Anthony Church, Main Road <br /> Old Dandeli, Dandeli 581325, Karnataka India.<br /><span class="header-gst"><strong class="header-gst-label">GST No:</strong> 29AYYPR6008H1ZN</span></address></dd>
+				</dl>
+				<dl class="header_info icon-phone-1">
+					<dt data-i18n="header.phone">Phone:</dt>
+					<dd>+91 9019531346 (SUPPORT)</dd>
+				</dl>
+				<dl class="header_info" style="margin-top: 0px;"><dd><a href="https://wa.me/919019531346"><img style="width: 99px;height: 84px;" src="images/WhatsApp_Logo_8.png" alt="WhatsApp" /></a></dd></dl>
+			</div>
+			<div id="stuck_container" class="stuck_container">
+				<ul class="social-list"><li><a class="fa fa-facebook" href="https://www.facebook.com/profile.php?id=61583023037765" target="_blank" rel="noopener"></a></li></ul>
+				<div class="lang-switcher"><label for="cw-lang-select" data-i18n="common.language">Language</label><select id="cw-lang-select" aria-label="Language selector"></select></div>
+				<div class="phone">
+<div class="menu"><ul>
+<li><a class="mainmenu" href="dandeli-teak.html">Dandeli Teak Wood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li>
+<li><a class="mainmenu" href="acacia.html">Acacia Wood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li>
+<li><a class="mainmenu" href="rosewood.html">East Indian Rosewood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li>
+<li><a class="mainmenu" href="Contacts.html" data-i18n="menu.contact_us">Contact Us</a></li>
+</ul></div>
+				</div>
+				<nav class="nav"><ul class="sf-menu"><li class="active"><a class="fa fa-home" href="./"></a></li><li><a href="dandeli-teak.html">Dandeli Teak Wood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li><li><a href="acacia.html">Acacia Wood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li><li><a href="rosewood.html">East Indian Rosewood<span class="live-badge" title="Available lots"><i class="live-dot"></i><span>AVAILABLE LOTS</span></span></a></li><li><a href="Contacts.html" data-i18n="menu.contact_us">Contact Us</a></li></ul></nav>
+			</div>
+		</header>
         
   <!--========================================================
                             CONTENT
@@ -141,7 +169,16 @@
     <!--========================================================
                             FOOTER
   =========================================================-->
-  <footer id="footer" class="footer"></footer>
+  <footer id="footer" class="footer">
+			<div class="container">
+				<div class="row">
+					<div class="grid_3"><h6>Products</h6><ul class="list"><li><a href="acacia.html">Acacia</a></li><li><a href="rosewood.html">East Indian RoseWood(Dalbergia Latifolia)</a></li><li><a href="dandeli-teak.html">Dandeli Teak (Tectona grandis)</a></li></ul></div>
+					<div class="grid_3"><h6>Company</h6><ul class="list"><li class="active"><a href="./">Home</a></li><li><a href="Timbers.html">Timbers</a></li><li><a href="Contacts.html">Contact Us</a></li></ul><h6>Follow us</h6><ul class="list"><li><a class="fa-facebook" href="https://www.facebook.com/profile.php?id=61583023037765" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+					<div class="grid_3 right"><h6>Contact</h6><dl class="contact_info"><dt>Telephone:</dt><dd>+91 9019531346</dd></dl><dl class="contact_info"><dt>E-mail:</dt><dd><a href="mailto:enquiry@centurywoodtimbers.com">enquiry@centurywoodtimbers.com</a></dd></dl></div>
+				</div>
+				<div class="row"><div class="grid_7 right"><div class="copyright">CENTURYWOOD TIMBERS YOUR PARTNER FOR ALL TIMBER NEEDS Ã‚Â© <span id="copyright-year"></span><a href="#" aria-label="Privacy policy">Privacy policy</a></div></div></div>
+			</div>
+		</footer>
 
 </div>
 <script>
@@ -243,13 +280,11 @@
 </script>
 
 
-<script src="js/script.js"></script>
+<script src="js/i18n.js"></script>`n<script src="js/script.js"></script>
 <script type='text/javascript'>
 	$(function() {
-		$("#header").load("Header.html");
-		$("#footer").load("footer.html");
-				$(".menu-toggle a").click(function(){ 
-      	$(".menu").slideToggle(700);
+		
+		
 		});
 	});
 </script>
@@ -265,11 +300,9 @@
   </script>
   <script>
     $(document).ready(function(){
-    $(".menu-toggle a").click(function(){ 
-      $(".menu").slideToggle(700);
     });
   });
   </script>
-</body>
+<a class="floating-whatsapp" href="https://wa.me/919019531346" target="_blank" rel="noopener" aria-label="Chat with CenturyWood Timbers on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.832 3 3 8.832 3 16c0 2.297.595 4.47 1.638 6.35L3.03 27.97l5.79-1.516A12.9 12.9 0 0016 29c7.168 0 13-5.832 13-13S23.168 3 16 3zm0 2.4c5.848 0 10.6 4.752 10.6 10.6S21.848 26.6 16 26.6a10.56 10.56 0 01-5.38-1.46l-.38-.215-3.43.899.916-3.342-.248-.4A10.51 10.51 0 015.4 16C5.4 10.152 10.152 5.4 16 5.4zm-4.9 5.15c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.73 0 1.61 1.18 3.17 1.34 3.39.16.22 2.32 3.54 5.62 4.83 2.78 1.08 3.35.87 3.95.82.6-.05 1.93-.79 2.2-1.55.27-.76.27-1.42.19-1.55-.08-.14-.3-.22-.63-.38-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.74.16-.22.33-.85 1.06-1.04 1.28-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.67.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56z"/></svg></a></body>
 
 </html>
