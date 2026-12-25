@@ -1,98 +1,145 @@
+var __scriptCache = {};
+
 function include(scriptUrl) {
-	document.write('<script src="' + scriptUrl + '"></script>');
+	if (__scriptCache[scriptUrl]) {
+		return __scriptCache[scriptUrl];
+	}
+	__scriptCache[scriptUrl] = new Promise(function (resolve, reject) {
+		var script = document.createElement('script');
+		script.src = scriptUrl;
+		script.async = false;
+		script.onload = function () { resolve(); };
+		script.onerror = function () { reject(new Error('Failed to load ' + scriptUrl)); };
+		document.head.appendChild(script);
+	});
+	return __scriptCache[scriptUrl];
 };
+
+function includeSeries(urls) {
+	var p = Promise.resolve();
+	for (var i = 0; i < urls.length; i++) {
+		(function (u) {
+			p = p.then(function () { return include(u); });
+		})(urls[i]);
+	}
+	return p;
+}
+
+function onDomReady(fn) {
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', fn);
+	} else {
+		fn();
+	}
+}
+
+function ensureViewportMeta() {
+	var ua = navigator.userAgent.toLocaleLowerCase();
+	var regV = /ipod|ipad|iphone/gi;
+	var isIOS = !!ua.match(regV);
+	var userScale = isIOS ? '' : ',user-scalable=0';
+	var content = 'width=device-width,initial-scale=1.0' + userScale;
+	var viewport = document.querySelector('meta[name="viewport"]');
+	if (!viewport) {
+		viewport = document.createElement('meta');
+		viewport.setAttribute('name', 'viewport');
+		document.head.appendChild(viewport);
+	}
+	viewport.setAttribute('content', content);
+}
 
 function isIE() {
 	var myNav = navigator.userAgent.toLowerCase();
 	return (myNav.indexOf('msie') != -1) ? parseInt(myNav.split('msie')[1]) : false;
 };
 
-/* cookie.JS
+/* Orientation tablet fix
  ========================================================*/
-include('js/jquery.cookie.js');
+ensureViewportMeta();
 
-/* Easing library
- ========================================================*/
-include('js/jquery.easing.js');
+function initPageFeatures() {
+	var $ = jQuery;
+	var html = $('html');
+	var isDesktop = html.hasClass('desktop');
+	var hasEqualGroup = $('[data-equal-group]').length > 0;
+	var hasMenuToggle = $('.sf-menu-toggle').length > 0;
+	var hasMap = $('.rd-google-map').length > 0;
+	var hasLazyImages = $('.lazy-img img').length > 0;
+	var hasContactForm = $('#contact-form').length > 0;
+	var hasSearchResults = $('#search-results').length > 0;
+	var hasOwl = $('.owl-carousel').length > 0;
+	var hasCamera = $('#camera').length > 0;
+	var isOldIe = isIE() && isIE() > 9;
+	var baseScripts = [
+		'js/jquery.cookie.js',
+		'js/jquery.easing.js',
+		'js/superfish.js'
+	];
+	var optionalScripts = [];
 
-/* Stick up menus
- ========================================================*/
-
-(function ($) {
-	var o = $('html');
-	if (o.hasClass('desktop')) {
-		include('js/tmstickup.js');
-
-		$(window).load(function () {
-			$('#stuck_container').TMStickUp({})
-		});
+	if (isDesktop) {
+		optionalScripts.push('js/tmstickup.js');
+		optionalScripts.push('js/jquery.ui.totop.js');
+		optionalScripts.push('js/jquery.mousewheel.min.js');
+		optionalScripts.push('js/jquery.simplr.smoothscroll.min.js');
 	}
-})(jQuery);
-
-/* ToTop
- ========================================================*/
-;
-(function ($) {
-	var o = $('html');
-	if (o.hasClass('desktop')) {
-		include('js/jquery.ui.totop.js');
-
-		$(document).ready(function () {
-			$().UItoTop({easingType: 'easeOutQuart'});
-		});
+	if (hasEqualGroup) {
+		optionalScripts.push('js/jquery.equalheights.js');
 	}
-})(jQuery);
-
-/* EqualHeights
- ========================================================*/
-;
-(function ($) {
-	var o = $('[data-equal-group]');
-	if (o.length > 0) {
-		include('js/jquery.equalheights.js');
+	if (!hasMenuToggle) {
+		optionalScripts.push('js/jquery.mobilemenu.js');
 	}
-})(jQuery);
+	if (hasMap) {
+		optionalScripts.push('js/jquery.rd-google-map.js');
+	}
+	if (((navigator.userAgent.toLowerCase().indexOf('msie') == -1) || isOldIe) && isDesktop) {
+		optionalScripts.push('js/wow/wow.js');
+	}
+	if (hasLazyImages) {
+		optionalScripts.push('js/jquery.unveil.js');
+	}
+	if (hasContactForm) {
+		optionalScripts.push('js/modal.js');
+		optionalScripts.push('js/TMForm.js');
+	}
+	if (hasSearchResults) {
+		optionalScripts.push('search/search.js');
+	}
+	if (hasOwl) {
+		optionalScripts.push('js/owl.carousel.min.js');
+	}
+	if (hasCamera) {
+		if (!(isIE() && (isIE() > 9))) {
+			optionalScripts.push('js/jquery.mobile.customized.min.js');
+		}
+		optionalScripts.push('js/camera.js');
+	}
 
-/* SMOOTH SCROLLIG
- ========================================================*/
-;
-(function ($) {
-	var o = $('html');
-	if (o.hasClass('desktop')) {
-		include('js/jquery.mousewheel.min.js');
-		include('js/jquery.simplr.smoothscroll.min.js');
+	includeSeries(baseScripts.concat(optionalScripts)).then(function () {
+		/* Copyright Year */
+		$("#copyright-year").text((new Date).getFullYear());
 
-		$(document).ready(function () {
-			$.srSmoothscroll({
-				step: 150,
-				speed: 800
+		if (isDesktop && typeof $('#stuck_container').TMStickUp === 'function') {
+			$(window).on('load', function () {
+				$('#stuck_container').TMStickUp({});
 			});
-		});
-	}
-})(jQuery);
+		}
 
-/* Copyright Year
- ========================================================*/
-var currentYear = (new Date).getFullYear();
-$(document).ready(function () {
-	$("#copyright-year").text((new Date).getFullYear());
-});
+		if (isDesktop && typeof $().UItoTop === 'function') {
+			$().UItoTop({ easingType: 'easeOutQuart' });
+		}
 
-/* Superfish menus
- ========================================================*/
-;
-(function ($) {
-	include('js/superfish.js');
+		if (isDesktop && typeof $.srSmoothscroll === 'function') {
+			$.srSmoothscroll({ step: 150, speed: 800 });
+		}
 
-	var o = $('.sf-menu-toggle');
-	if (o.length > 0) {
-		$(document).ready(function () {
+		if (hasMenuToggle) {
+			var o = $('.sf-menu-toggle');
 			var n = $('.nav');
 			o.click(function () {
 				n.toggleClass('active');
 				return false;
 			});
-
 			$(document).click(function (e) {
 				if (n.hasClass('active')) {
 					var target = e.clientX;
@@ -101,29 +148,13 @@ $(document).ready(function () {
 					}
 				}
 			});
-		});
-	} else {
-		include('js/jquery.mobilemenu.js');
-	}
-})(jQuery);
+		}
 
-
-/* RD Google Maps
- ========================================================*/
-;
-(function ($) {
-	include('js/jquery.rd-google-map.js');
-
-	$(document).ready( function () {
-		var rdGoogleMaps = $(".rd-google-map");
-
-		if( rdGoogleMaps.length ) {
-			var i;
-
+		if (hasMap && $.fn.googleMap) {
+			var rdGoogleMaps = $(".rd-google-map");
 			$.getScript("//maps.google.com/maps/api/js?key=AIzaSyAwH60q5rWrS8bXwpkZwZwhw9Bw0pqKTZM&sensor=false&libraries=geometry,places&v=3.7", function () {
-				var head = document.getElementsByTagName('head')[0],
-					insertBefore = head.insertBefore;
-
+				var head = document.getElementsByTagName('head')[0];
+				var insertBefore = head.insertBefore;
 				head.insertBefore = function (newElement, referenceElement) {
 					if (newElement.href && newElement.href.indexOf('//fonts.googleapis.com/css?family=Roboto') != -1 || newElement.innerHTML.indexOf('gm-style') != -1) {
 						return;
@@ -131,10 +162,9 @@ $(document).ready(function () {
 					insertBefore.call(head, newElement, referenceElement);
 				};
 
-				for (i = 0; i < rdGoogleMaps.length; i++) {
-					var $this = $(rdGoogleMaps[i]),
-						styles = $this.attr("data-styles");
-
+				for (var i = 0; i < rdGoogleMaps.length; i++) {
+					var $this = $(rdGoogleMaps[i]);
+					var styles = $this.attr("data-styles");
 					$this.googleMap({
 						marker: {
 							basic: $this.data('marker'),
@@ -143,48 +173,26 @@ $(document).ready(function () {
 						styles: styles ? JSON.parse(styles) : [],
 						onInit: function (map) {
 							var inputAddress = $('#rd-google-map-address');
-
-
-
 							if (inputAddress.length) {
 								var input = inputAddress;
 								var geocoder = new google.maps.Geocoder();
-								var marker = new google.maps.Marker(
-									{
-										map: map,
-										icon: $this.data('marker-url'),
-									}
-								);
-
+								var marker = new google.maps.Marker({ map: map, icon: $this.data('marker-url') });
 								var autocomplete = new google.maps.places.Autocomplete(inputAddress[0]);
 								autocomplete.bindTo('bounds', map);
 								inputAddress.attr('placeholder', '');
-								inputAddress.on('change', function () {
-									$("#rd-google-map-address-submit").trigger('click');
-								});
+								inputAddress.on('change', function () { $("#rd-google-map-address-submit").trigger('click'); });
 								inputAddress.on('keydown', function (e) {
-									if (e.keyCode == 13) {
-										$("#rd-google-map-address-submit").trigger('click');
-									}
+									if (e.keyCode == 13) { $("#rd-google-map-address-submit").trigger('click'); }
 								});
-
-
 								$("#rd-google-map-address-submit").on('click', function (e) {
 									e.preventDefault();
 									var address = input.val();
-									geocoder.geocode({'address': address}, function (results, status) {
+									geocoder.geocode({ 'address': address }, function (results, status) {
 										if (status == google.maps.GeocoderStatus.OK) {
 											var latitude = results[0].geometry.location.lat();
 											var longitude = results[0].geometry.location.lng();
-
-											map.setCenter(new google.maps.LatLng(
-												parseFloat(latitude),
-												parseFloat(longitude)
-											));
-											marker.setPosition(new google.maps.LatLng(
-												parseFloat(latitude),
-												parseFloat(longitude)
-											))
+											map.setCenter(new google.maps.LatLng(parseFloat(latitude), parseFloat(longitude)));
+											marker.setPosition(new google.maps.LatLng(parseFloat(latitude), parseFloat(longitude)));
 										}
 									});
 								});
@@ -194,57 +202,66 @@ $(document).ready(function () {
 				}
 			});
 		}
-	});
-})(jQuery);
 
-/* WOW
- ========================================================*/
-;
-(function ($) {
-	var o = $('html');
-
-	if ((navigator.userAgent.toLowerCase().indexOf('msie') == -1 ) || (isIE() && isIE() > 9)) {
-		if (o.hasClass('desktop')) {
-			include('js/wow/wow.js');
-
-			$(document).ready(function () {
-				new WOW().init();
-			});
+		if (((navigator.userAgent.toLowerCase().indexOf('msie') == -1) || isOldIe) && isDesktop && typeof WOW !== 'undefined') {
+			new WOW().init();
 		}
-	}
-})(jQuery);
 
-/* Unveil
- ========================================================*/
-;
-(function ($) {
-	var o = $('.lazy-img img');
-
-	if (o.length > 0) {
-		include('js/jquery.unveil.js');
-
-		$(document).ready(function () {
-			$(o).unveil(0, function () {
+		if (hasLazyImages && typeof $.fn.unveil === 'function') {
+			var lazyNodes = $('.lazy-img img');
+			$(lazyNodes).unveil(0, function () {
 				if (isIE() && isIE() < 9) {
 					$(this).load().addClass("lazy-loaded");
 				} else {
-					$(this).load(function () {
-						$(this).addClass("lazy-loaded");
-					})
+					$(this).load(function () { $(this).addClass("lazy-loaded"); });
 				}
 			});
-		});
+			$(window).on('load', function () {
+				$(window).trigger('lookup.unveil');
+			});
+		}
 
-		$(window).load(function () {
-			$(window).trigger('lookup.unveil');
-		});
+		if (hasOwl && typeof $.fn.owlCarousel === 'function') {
+			$('.owl-carousel').owlCarousel({
+				margin: 30,
+				smartSpeed: 450,
+				loop: false,
+				dots: true,
+				dotsEach: 1,
+				nav: false,
+				responsive: {
+					0: { items: 1 },
+					768: { items: 2 },
+					980: { items: 3 }
+				}
+			});
+		}
 
-	}
-})(jQuery);
+		if (hasCamera && typeof $.fn.camera === 'function') {
+			$('#camera').camera({
+				autoAdvance: true,
+				height: '32.03125%',
+				minHeight: '300px',
+				pagination: false,
+				thumbnails: false,
+				playPause: false,
+				hover: false,
+				loader: 'none',
+				navigation: true,
+				navigationHover: false,
+				mobileNavHover: false,
+				fx: 'simpleFade'
+			});
+		}
+	}).catch(function () {
+		// Fail-safe: keep core page visible even if optional scripts fail to load.
+		$("#copyright-year").text((new Date).getFullYear());
+	});
+}
 
-/* Orientation tablet fix
- ========================================================*/
-$(function () {
+onDomReady(function () {
+	initPageFeatures();
+
 	// IPad/IPhone
 	var viewportmeta = document.querySelector && document.querySelector('meta[name="viewport"]'),
 		ua = navigator.userAgent,
@@ -281,88 +298,3 @@ $(function () {
 		}
 	}
 });
-var ua = navigator.userAgent.toLocaleLowerCase(),
-	regV = /ipod|ipad|iphone/gi,
-	result = ua.match(regV),
-	userScale = "";
-if (!result) {
-	userScale = ",user-scalable=0"
-}
-document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0' + userScale + '">')
-
-/* Contact Form
- ========================================================*/
-;
-(function ($) {
-	var o = $('#contact-form');
-	if (o.length > 0) {
-		include('js/modal.js');
-		include('js/TMForm.js');
-	}
-})(jQuery);
-
-/* Search.js
- ========================================================*/
-;
-(function ($) {
-	var o = $('#search-results');
-	if (o.length > 0) {
-		include('search/search.js');
-	}
-})(jQuery);
-
-/* Owl Carousel
- ========================================================*/
-;
-(function ($) {
-	var o = $('.owl-carousel');
-	if (o.length > 0) {
-		include('js/owl.carousel.min.js');
-		$(document).ready(function () {
-			o.owlCarousel({
-				margin: 30,
-				smartSpeed: 450,
-				loop: true,
-				dots: true,
-				dotsEach: 1,
-				nav: false,
-				responsive: {
-					0: { items: 1 },
-					768: { items: 2 },
-					980: { ietms: 3 }
-				}
-			});
-		});
-	}
-})(jQuery);
-
-/* Camera
- ========================================================*/
-;
-(function ($) {
-	var o = $('#camera');
-	if (o.length > 0) {
-		if (!(isIE() && (isIE() > 9))) {
-			include('js/jquery.mobile.customized.min.js');
-		}
-
-		include('js/camera.js');
-
-		$(document).ready(function () {
-			o.camera({
-				autoAdvance: true,
-				height: '32.03125%',
-				minHeight: '300px',
-				pagination: false,
-				thumbnails: false,
-				playPause: false,
-				hover: false,
-				loader: 'none',
-				navigation: true,
-				navigationHover: false,
-				mobileNavHover: false,
-				fx: 'simpleFade'
-			})
-		});
-	}
-})(jQuery);
